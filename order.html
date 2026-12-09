@@ -35,7 +35,6 @@
 <section style="background:#fff;border-bottom:1px solid var(--line)">
 <div class="wrap" style="padding-top:20px;padding-bottom:20px;display:flex;flex-wrap:wrap;gap:20px;align-items:end">
 <div class="field" style="flex:1 1 320px;min-width:0"><label for="store">Your store</label><select id="store" style="background:var(--cream)"></select></div>
-<div class="seg" role="group" aria-label="Order type"><button type="button" id="pickup" aria-pressed="true">Pickup</button><button type="button" id="delivery" aria-pressed="false">Delivery</button></div>
 <span id="storeInfo" class="muted" style="font-size:14px;flex:1 1 220px"></span>
 </div></section>
 
@@ -52,9 +51,7 @@
 <div id="cart" style="display:flex;flex-direction:column;gap:12px"></div>
 <div style="border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px;font-size:15px">
 <div class="row"><span>Subtotal</span><span id="sub">$0.00</span></div>
-<div class="row" id="discRow" style="color:var(--green);font-weight:600"><span>Online pickup coupon, 35% off</span><span id="disc">-$0.00</span></div>
-<div id="delRows" hidden><div class="row" style="color:var(--green);font-weight:600"><span>Online delivery coupon</span><span>Free item</span></div><div class="row muted" style="margin-top:8px"><span>Delivery fee</span><span>Set by store</span></div></div>
-<div class="row" style="font-weight:800;font-size:20px;color:var(--navy)"><span>Total before tax</span><span id="total">$0.00</span></div>
+<p style="margin:0;color:var(--green);font-weight:600;font-size:14px">Online deals: 35% off pickup, or a free item with delivery. You choose at checkout.</p>
 </div>
 <button id="toCheckout" class="btn btn-red btn-lg cta" type="button" disabled>Add items to continue</button>
 <p style="margin:0;font-size:14px;text-align:center;color:var(--muted)">Rather text it in? <a href="sms:+14052834044" style="font-weight:700">Text 405-283-4044</a></p>
@@ -67,6 +64,14 @@
 <button type="button" id="back" style="align-self:flex-start;border:0;background:none;color:var(--red);font:inherit;font-weight:700;padding:10px 0;cursor:pointer">Back to menu</button>
 <h1 style="font-size:44px">Almost there</h1>
 <p id="summary" style="margin:0;font-size:16px;color:#3D3D3D"></p>
+<fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px"><legend style="font-weight:600;font-size:14px;margin-bottom:8px">Pickup or delivery?</legend>
+<div class="seg" style="align-self:flex-start"><button type="button" id="pickup" aria-pressed="true">Pickup</button><button type="button" id="delivery" aria-pressed="false">Delivery</button></div></fieldset>
+<div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;font-size:15px">
+<div class="row"><span>Subtotal</span><span id="sub2">$0.00</span></div>
+<div class="row" id="discRow" style="color:var(--green);font-weight:600"><span>Online pickup coupon, 35% off</span><span id="disc">-$0.00</span></div>
+<div id="delRows" hidden><div class="row" style="color:var(--green);font-weight:600"><span>Online delivery coupon</span><span>Free item</span></div><div class="row muted" style="margin-top:8px"><span>Delivery fee</span><span>Set by store</span></div></div>
+<div class="row" style="font-weight:800;font-size:20px;color:var(--navy)"><span>Total before tax</span><span id="total">$0.00</span></div>
+</div>
 <div class="field"><label for="nm">Name</label><input id="nm" autocomplete="name" required></div>
 <div class="field"><label for="ph">Phone</label><input id="ph" type="tel" autocomplete="tel" required></div>
 <div class="field" id="addrField" hidden><label for="ad">Delivery address</label><input id="ad" autocomplete="street-address"></div>
@@ -107,14 +112,13 @@ function money(n){return '$'+n.toFixed(2);}
 function el(tag,attrs,text){var e=document.createElement(tag);for(var a in attrs){if(a==='style')e.style.cssText=attrs[a];else e.setAttribute(a,attrs[a]);}if(text!=null)e.textContent=text;return e;}
 var sel=$('store');STORES.forEach(function(s,i){sel.appendChild(el('option',{value:i},s[0]+', '+s[1]));});
 sel.addEventListener('change',function(){S.store=+sel.value;render();});
-$('pickup').onclick=function(){S.mode='pickup';render();};
-$('delivery').onclick=function(){S.mode='delivery';render();};
+$('pickup').onclick=function(){S.mode='pickup';renderCheckout();};
+$('delivery').onclick=function(){S.mode='delivery';renderCheckout();};
 function bump(id,d){S.cart[id]=Math.max(0,(S.cart[id]||0)+d);if(!S.cart[id])delete S.cart[id];render();}
 function totals(){var sub=0,count=0;for(var id in S.cart){sub+=ALL[id].price*S.cart[id];count+=S.cart[id];}var disc=S.mode==='pickup'?sub*0.35:0;return{sub:sub,disc:disc,total:sub-disc,count:count};}
 function render(){
  var st=STORES[S.store];sel.value=S.store;
  $('storeInfo').textContent=st[1]+'. Call '+st[2]+'.';
- $('pickup').setAttribute('aria-pressed',S.mode==='pickup');$('delivery').setAttribute('aria-pressed',S.mode==='delivery');
  var cats=$('cats');cats.textContent='';
  Object.keys(MENU).forEach(function(k){var b=el('button',{type:'button','class':'cat','aria-pressed':k===S.cat},MENU[k].name);b.onclick=function(){S.cat=k;render();};cats.appendChild(b);});
  var c=MENU[S.cat];$('catName').textContent=c.name;$('catNote').textContent=c.note;
@@ -135,14 +139,17 @@ function render(){
   ctl.appendChild(m);ctl.appendChild(el('span',{style:'min-width:20px;text-align:center;font-weight:700'},S.cart[id]));ctl.appendChild(p);
   row.appendChild(info);row.appendChild(ctl);cart.appendChild(row);});
  var t=totals();$('empty').hidden=t.count>0;
- $('sub').textContent=money(t.sub);$('disc').textContent='-'+money(t.disc);$('total').textContent=money(t.total);
- $('discRow').hidden=S.mode!=='pickup';$('delRows').hidden=S.mode!=='delivery';
+ $('sub').textContent=money(t.sub);
  var go=$('toCheckout');go.disabled=!t.count;go.textContent=t.count?'Checkout, '+t.count+(t.count===1?' item':' items'):'Add items to continue';
 }
 function show(v){$('menuView').hidden=v!=='menu';$('checkoutView').hidden=v!=='checkout';$('doneView').hidden=v!=='done';window.scrollTo(0,0);}
-$('toCheckout').onclick=function(){var t=totals();if(!t.count)return;
- $('summary').textContent=(S.mode==='pickup'?'Pickup':'Delivery')+' from '+STORES[S.store][0]+'. '+t.count+(t.count===1?' item':' items')+', '+money(t.total)+' before tax.';
- $('addrField').hidden=S.mode!=='delivery';$('ad').required=S.mode==='delivery';show('checkout');};
+function renderCheckout(){var t=totals();
+ $('summary').textContent=t.count+(t.count===1?' item':' items')+' from '+STORES[S.store][0]+'.';
+ $('pickup').setAttribute('aria-pressed',S.mode==='pickup');$('delivery').setAttribute('aria-pressed',S.mode==='delivery');
+ $('sub2').textContent=money(t.sub);$('disc').textContent='-'+money(t.disc);$('total').textContent=money(t.total);
+ $('discRow').hidden=S.mode!=='pickup';$('delRows').hidden=S.mode!=='delivery';
+ $('addrField').hidden=S.mode!=='delivery';$('ad').required=S.mode==='delivery';}
+$('toCheckout').onclick=function(){if(!totals().count)return;renderCheckout();show('checkout');};
 $('back').onclick=function(){show('menu');};
 $('checkout').addEventListener('submit',function(e){e.preventDefault();
  $('doneText').textContent=STORES[S.store][0]+' has your '+S.mode+' order. We will text you when it is '+(S.mode==='pickup'?'ready':'on the way')+'.';show('done');});

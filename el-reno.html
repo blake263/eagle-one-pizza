@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eagle One Pizza El Reno | Opening soon</title>
+<meta name="description" content="Eagle One Pizza is coming to El Reno. Get a text on opening day.">
+<meta property="og:title" content="Eagle One Pizza El Reno | Opening soon">
+<meta property="og:description" content="Eagle One Pizza is coming to El Reno. Get a text on opening day.">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html"><img src="img/logo.png" alt="" width="52" height="52">Eagle One Pizza</a>
+<span style="flex:1 1 auto"></span>
+<a class="btn btn-red" href="order.html">Order from another store</a>
+</div></header>
+<main>
+<section class="redbg"><div class="wrap section" style="display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+<div style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<img src="img/logo.png" alt="Eagle One Pizza logo" width="140" height="140" style="filter:drop-shadow(0 10px 24px rgba(0,0,0,.25))">
+<span style="font-size:18px;font-weight:600;color:#FFE4E8">Store number eight</span>
+<h1 style="font-size:clamp(52px,8vw,104px);line-height:.92">Next stop:<br>El Reno.</h1>
+<p style="margin:0;font-size:20px;max-width:540px">The same $10.99 unlimited-topping pizzas, gyros and wings that seven Oklahoma towns already love, now on Route 66.</p>
+<div style="display:flex;flex-wrap:wrap;gap:32px"><div style="display:flex;flex-direction:column;gap:4px"><span style="color:#FFE4E8">Opening</span><span style="font-weight:700;font-size:20px">[OPENING DATE]</span></div><div style="display:flex;flex-direction:column;gap:4px"><span style="color:#FFE4E8">Address</span><span style="font-weight:700;font-size:20px">[STREET ADDRESS], El Reno, OK</span></div></div>
+</div>
+<form id="notify" style="flex:1 1 360px;min-width:0;background:#fff;color:var(--ink);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px">
+<h2 style="font-size:30px">Be first in line</h2>
+<p style="margin:0;font-size:15px;color:#3D3D3D">Get a text on opening day, plus our grand-opening deal.</p>
+<div class="field"><label for="en">First name</label><input id="en" autocomplete="given-name" required></div>
+<div class="field"><label for="ep">Mobile number</label><input id="ep" type="tel" autocomplete="tel" required></div>
+<button class="btn btn-navy btn-lg" type="submit">Notify me</button>
+<p id="thanks" role="status" style="margin:0;font-weight:600;color:var(--green)"></p>
+</form>
+</div></section>
+<section class="wrap section"><h2 style="font-size:clamp(32px,4.5vw,44px);margin-bottom:32px">What El Reno is getting</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))"><div class="card" style="padding:28px"><span style="font-family:var(--display);font-weight:800;font-size:40px;color:var(--red)">$10.99</span><h3 style="font-size:20px;font-family:var(--body);font-weight:700">Unlimited toppings</h3><p class="muted" style="margin:0;font-size:15px">Or any of our 11 specialty pizzas, from The Works to The Greek.</p></div><div class="card" style="padding:28px"><span style="font-family:var(--display);font-weight:800;font-size:40px;color:var(--red)">Gyros</span><h3 style="font-size:20px;font-family:var(--body);font-weight:700">Not just pizza</h3><p class="muted" style="margin:0;font-size:15px">Gyro sandwiches and platters, wings, calzones, salads and cookie pies.</p></div><div class="card" style="padding:28px"><span style="font-family:var(--display);font-weight:800;font-size:40px;color:var(--red)">6,000+</span><h3 style="font-size:20px;font-family:var(--body);font-weight:700">Rated by thousands</h3><p class="muted" style="margin:0;font-size:15px">Our seven stores hold 4.2 to 4.6 stars across more than 6,000 Google reviews.</p></div></div></section>
+<section class="dark"><div class="wrap" style="padding-top:72px;padding-bottom:72px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:10px"><h2 style="font-size:40px">Join the El Reno crew</h2>
+<p style="margin:0;font-size:17px;color:var(--soft)">We are hiring cooks, drivers and counter staff for the new store. [HIRING DETAILS]</p></div>
+<a class="btn btn-cream btn-lg" href="index.html#locations">Apply at any store</a>
+</div></section>
+</main>
+<script>
+document.getElementById('notify').addEventListener('submit',function(ev){ev.preventDefault();var n=document.getElementById('en').value.trim();document.getElementById('thanks').textContent='Thanks'+(n?', '+n:'')+'! This is a preview, so nothing was sent yet.';});
+</script>
+<footer class="site-footer"><div class="wrap">
+<div style="display:flex;flex-direction:column;gap:12px;max-width:360px">
+<div style="display:flex;align-items:center;gap:14px"><img src="img/logo.png" alt="" width="72" height="72"><span style="font-family:var(--display);font-weight:800;font-size:22px;color:var(--cream)">Eagle One Pizza</span></div>
+<span>Family-owned. Dine in, carry out, or fast delivery to your home or office.</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<a href="order.html">Order online</a><a href="index.html#locations">Locations</a><a href="index.html#deals">Specials and coupons</a><a href="el-reno.html">El Reno</a><a href="https://www.facebook.com/pages/Eagle-One-Pizza/481241048558623">Facebook</a>
+</div>
+</div></footer>
+</body>
+</html>

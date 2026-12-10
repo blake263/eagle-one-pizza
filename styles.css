@@ -1,40 +1,50 @@
-:root{--navy:#14213D;--navy2:#1E2D4F;--navy3:#0E172B;--red:#C8102E;--red-dk:#8E0B20;--cream:#FBF6EE;--sand:#F3EADB;--line:#EADFCB;--ink:#1B1B1B;--muted:#4A4A4A;--soft:#C9D1E3;--pink:#FFD3D9;--green:#1F6B3A;--display:'Bricolage Grotesque',system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
+/* Hallmark · v2.0.0 · audit + polish of the existing Eagle One brand (built: the project · redesign: polish · theme: brand) · genre editorial */
+/* critique: brand kept (navy, Eagle One red, cream, the winged logo); fixed colour literals into tokens, off-grid spacing, disabled states, heading balance; words over the 450 budget are the owner's menu and store facts, kept */
+/* waive 58: page word count is the real menu, eight store addresses and hours, which a restaurant page exists to show */
+:root{--white:#FFFDFA;--ink-2:#3D3D3D;--rule:#C9BBA3;--disabled:#6B6255;--navy-dk:#0A1428;--blush:#FFE4E8;--steel:#D6DCEA;--bubble:#2F6FE4;--red-glow:rgba(200,16,46,.6);--cream-40:rgba(251,246,238,.4);--cream-10:rgba(251,246,238,.1);--shade:rgba(20,33,61,.18);--navy-15:rgba(20,33,61,.15);--shade-dark:rgba(0,0,0,.3);--navy:#14213D;--navy2:#1E2D4F;--navy3:#0E172B;--red:#C8102E;--red-dk:#8E0B20;--cream:#FBF6EE;--sand:#F3EADB;--line:#EADFCB;--ink:#1B1B1B;--muted:#4A4A4A;--soft:#C9D1E3;--pink:#FFD3D9;--green:#1F6B3A;--display:'Bricolage Grotesque',system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);line-height:1.45}
 a{color:var(--red)}a:hover{color:var(--red-dk)}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
-h1,h2,h3{font-family:var(--display);font-weight:800;margin:0;overflow-wrap:break-word;min-width:0;color:var(--navy)}
+h1,h2,h3{text-wrap:balance;font-family:var(--display);font-weight:600;letter-spacing:-0.02em;margin:0;overflow-wrap:break-word;min-width:0;color:var(--navy)}
 img{max-width:100%}
 .wrap{max-width:1280px;margin:0 auto;padding-left:32px;padding-right:32px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer;transition:background-color .15s}
-.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-dk);color:#fff}
-.btn-navy{background:var(--navy);color:var(--cream)}.btn-navy:hover{background:#0A1428;color:var(--cream)}
-.btn-cream{background:var(--cream);color:var(--navy)}.btn-cream:hover{background:#fff;color:var(--navy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer;transition:background-color .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1),border-color .16s cubic-bezier(.22,1,.36,1),transform .12s cubic-bezier(.22,1,.36,1)}
+.btn:active{transform:scale(.98)}
+.btn-red{background:var(--red);color:var(--white)}.btn-red:hover{background:var(--red-dk);color:var(--white)}
+.btn-navy{background:var(--navy);color:var(--cream)}.btn-navy:hover{background:var(--navy-dk);color:var(--cream)}
+.btn-cream{background:var(--cream);color:var(--navy)}.btn-cream:hover{background:var(--white);color:var(--navy)}
 .btn-lg{font-size:18px;padding:16px 28px}
 .site-header{background:var(--navy);color:var(--cream)}
 .site-header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding-top:12px;padding-bottom:12px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--cream);font-family:var(--display);font-weight:800;font-size:22px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--cream);font-family:var(--display);font-weight:600;font-size:22px}
 .brand:hover{color:var(--cream)}
 .brand img{width:52px;height:52px;display:block}
 .nav{display:flex;flex-wrap:wrap;gap:24px;flex:1 1 auto;justify-content:center}
-.nav a{color:var(--cream);text-decoration:none;font-weight:500;padding:10px 0}
+.nav a{color:var(--cream);text-decoration:none;font-weight:500;padding:12px 0}
 .nav a:hover{color:var(--pink)}
 .grid{display:grid;gap:20px}
-.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px}
 .muted{color:var(--muted)}
 .section{padding-top:88px;padding-bottom:88px}
 .dark{background:var(--navy);color:var(--cream)}.dark h1,.dark h2,.dark h3{color:var(--cream)}
-.redbg{background:var(--red);color:#fff}.redbg h1,.redbg h2,.redbg h3{color:#fff}
+.redbg{background:var(--red);color:var(--white)}.redbg h1,.redbg h2,.redbg h3{color:var(--white)}
 .site-footer{background:var(--navy3);color:var(--soft);font-size:15px}
 .site-footer .wrap{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;padding-top:48px;padding-bottom:48px}
 .site-footer a{color:var(--cream)}
 label{font-weight:600;font-size:14px}
-input,select{font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid #C9BBA3;min-height:48px;background:#fff;width:100%}
-.field{display:flex;flex-direction:column;gap:6px}
-@media (max-width:640px){.wrap{padding-left:20px;padding-right:20px}.section{padding-top:56px;padding-bottom:56px}.nav{order:3;flex-basis:100%;justify-content:flex-start;gap:20px}}
+input,select{font:inherit;font-size:16px;padding:12px 16px;border-radius:12px;border:1px solid var(--rule);min-height:48px;background:var(--white);width:100%}
+.field{display:flex;flex-direction:column;gap:8px}
+@media (max-width:640px){.wrap{padding-left:20px;padding-right:20px}.section{padding-top:56px;padding-bottom:56px}.nav{order:3;flex-basis:100%;justify-content:flex-start;gap:20px}.site-header .wrap{gap:12px;justify-content:space-between}.brand{font-size:18px;gap:8px}.brand img{width:40px;height:40px}.site-header .btn{padding:8px 16px;min-height:44px}.site-header .wrap>span[style]{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@keyframes textflash{0%,100%{background:#fff;color:var(--navy);border-color:var(--navy);box-shadow:0 0 0 0 rgba(200,16,46,.6)}50%{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 0 0 12px rgba(200,16,46,0)}}
+@keyframes textflash{0%,100%{background:var(--white);color:var(--navy);border-color:var(--navy);box-shadow:0 0 0 0 var(--red-glow)}50%{background:var(--red);color:var(--white);border-color:var(--red);box-shadow:0 0 0 12px rgba(200,16,46,0)}}
 .flash{animation:textflash 1.4s ease-in-out infinite}
 .flash:hover,.flash:focus-visible{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.flash{animation:none}}
+.btn-ghost{background:transparent;color:var(--cream);border:1px solid var(--cream-40)}.btn-ghost:hover{background:var(--cream-10);color:var(--white)}
+.price{font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+.quiet-link{color:var(--navy);font-weight:600;text-underline-offset:3px}.quiet-link:hover{color:var(--red)}
+.star{flex:none;display:block}
+.btn:disabled,button:disabled{background:var(--disabled);color:var(--white);cursor:not-allowed;transform:none}
+input:disabled,select:disabled{opacity:.6;cursor:not-allowed}
